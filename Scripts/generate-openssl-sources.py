@@ -22,6 +22,20 @@ OUTPUT = ROOT / "Sources/OpenSSLCrypto"
 OPTIONS = [
     "no-asm", "no-shared", "no-module", "no-tests", "no-apps", "no-docs",
     "no-dso", "no-async", "no-ktls", "no-autoload-config",
+    # SwiftSFTP and libssh2 use none of what follows, so it is neither compiled nor shipped. What they do use stays:
+    # AES, ChaCha20-Poly1305, SHA-1 and SHA-2, RSA, DSA, EC, X25519, Ed25519, Ed448, ML-KEM, ML-DSA, SLH-DSA, DH,
+    # scrypt and PBKDF2, and, for the `LegacyAlgorithms` trait and old key files, 3DES, Blowfish, CAST, RC4, MD5 and
+    # RIPEMD-160 with the legacy provider.
+    # Ciphers and digests nothing asks for.
+    "no-aria", "no-camellia", "no-seed", "no-idea", "no-rc2", "no-rc5", "no-md2", "no-md4", "no-mdc2",
+    "no-whirlpool", "no-sm2", "no-sm3", "no-sm4", "no-ocb", "no-siv",
+    # TLS, DTLS, QUIC and what only they, the certificate formats and the network use.
+    "no-tls", "no-dtls", "no-quic", "no-srp", "no-psk", "no-srtp", "no-sctp", "no-nextprotoneg", "no-ssl-trace",
+    "no-ocsp", "no-cms", "no-ct", "no-ts", "no-cmp", "no-http", "no-comp", "no-zlib", "no-sock", "no-dgram",
+    "no-rfc3779", "no-multiblock", "no-engine", "no-ui-console",
+    # Key derivation functions of protocols SwiftSFTP does not speak, and binary-field curves SSH has no use for.
+    "no-argon2", "no-kbkdf", "no-krb5kdf", "no-ikev2kdf", "no-snmpkdf", "no-srtpkdf", "no-pvkkdf", "no-x942kdf",
+    "no-x963kdf", "no-ec2m",
 ]
 NAMESPACE = "SwiftSFTP_OpenSSL"
 

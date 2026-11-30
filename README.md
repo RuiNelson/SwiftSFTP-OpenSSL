@@ -29,7 +29,9 @@ with `git submodule update --init --checkout Vendor/openssl` before preparation.
 The generator uses OpenSSL's Configure dependency graph and source generators in a
 temporary directory. It builds libcrypto with default and legacy providers in portable
 C (`no-asm`), supports LP64 and ILP32 destinations, disables dynamic provider/configuration
-loading and uses system entropy on Apple platforms.
+loading and uses system entropy on Apple platforms. Algorithms that SwiftSFTP and libssh2 do not use (the SM
+family, Camellia, ARIA, TLS and the certificate formats, among others) are disabled; `OPTIONS` in the generator lists
+them with their reasons.
 
 On 64-bit Arm and x86-64 Apple platforms and Linux/Android, OpenSSL's own assembly is built
 instead (AES, GCM, SHA, ChaCha, Poly1305, P-256, X25519 and Montgomery multiplication); every other
