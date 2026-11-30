@@ -3,7 +3,7 @@
 import PackageDescription
 
 // BEGIN OPENSSL SOURCE MANIFEST
-// OpenSSL source manifest SHA-256: 920d133af69f663b3cf9ed8849fb26cc83a7cf2c7eae3f6926ca3d8e926e4a44
+// OpenSSL source manifest SHA-256: da38e7c20397de1cecd851b18b19c623de083056ad336935a44273c97060403a
 let opensslSourcePaths: [String] = [
     "crypto",
     "providers",
@@ -15,6 +15,7 @@ let opensslExcludedPaths: [String] = [
     "crypto/LPdir_vms.inc",
     "crypto/LPdir_win.inc",
     "crypto/LPdir_win32.inc",
+    "crypto/bn/bn_asm.inc",
     "crypto/des/ncbc_enc.inc",
     "crypto/ec/curve448/arch_32/arch_intrinsics.inc",
     "crypto/ec/curve448/arch_64/arch_intrinsics.inc",

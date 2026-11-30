@@ -1,6 +1,40 @@
 /* Prepared by Scripts/generate-openssl-sources.py. */
+#include "swiftsftp_asm.h"
 #pragma GCC visibility push(hidden)
 #define STATIC_LEGACY
+#if SWIFTSFTP_OPENSSL_ARM64_ASM
+# define BSAES_ASM
+# define ECP_NISTZ256_ASM
+# define KECCAK1600_ASM
+# define MD5_ASM
+# define OPENSSL_BN_ASM_MONT
+# define OPENSSL_CPUID_OBJ
+# define POLY1305_ASM
+# define SHA1_ASM
+# define SHA256_ASM
+# define SHA512_ASM
+# define VPAES_ASM
+#endif
+#if SWIFTSFTP_OPENSSL_X86_64_ASM
+# define AES_ASM
+# define BSAES_ASM
+# define ECP_NISTZ256_ASM
+# define GHASH_ASM
+# define KECCAK1600_ASM
+# define MD5_ASM
+# define OPENSSL_BN_ASM_GF2m
+# define OPENSSL_BN_ASM_MONT
+# define OPENSSL_BN_ASM_MONT5
+# define OPENSSL_CPUID_OBJ
+# define OPENSSL_IA32_SSE2
+# define POLY1305_ASM
+# define RC4_ASM
+# define SHA1_ASM
+# define SHA256_ASM
+# define SHA512_ASM
+# define VPAES_ASM
+# define X25519_ASM
+#endif
 /*
  * Copyright 2022-2023 The OpenSSL Project Authors. All Rights Reserved.
  *

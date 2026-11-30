@@ -46,11 +46,20 @@ extern "C" {
 # ifndef OPENSSL_NO_APPS
 #  define OPENSSL_NO_APPS
 # endif
+# ifndef OPENSSL_NO_ARGON2
+#  define OPENSSL_NO_ARGON2
+# endif
+# ifndef OPENSSL_NO_ARIA
+#  define OPENSSL_NO_ARIA
+# endif
 # ifndef OPENSSL_NO_ASAN
 #  define OPENSSL_NO_ASAN
 # endif
-# ifndef OPENSSL_NO_ASM
-#  define OPENSSL_NO_ASM
+/* Portable C, except where the assembly of swiftsftp_asm.h is built. */
+# if !(defined(__aarch64__) && defined(__LP64__) && !defined(__AARCH64EB__) && (defined(__APPLE__) || defined(__linux__))) && !(defined(__x86_64__) && !defined(__ILP32__) && (defined(__APPLE__) || defined(__linux__)))
+#  ifndef OPENSSL_NO_ASM
+#   define OPENSSL_NO_ASM
+#  endif
 # endif
 # ifndef OPENSSL_NO_ASYNC
 #  define OPENSSL_NO_ASYNC
@@ -67,8 +76,26 @@ extern "C" {
 # ifndef OPENSSL_NO_BROTLI_DYNAMIC
 #  define OPENSSL_NO_BROTLI_DYNAMIC
 # endif
+# ifndef OPENSSL_NO_CAMELLIA
+#  define OPENSSL_NO_CAMELLIA
+# endif
+# ifndef OPENSSL_NO_CMP
+#  define OPENSSL_NO_CMP
+# endif
+# ifndef OPENSSL_NO_CMS
+#  define OPENSSL_NO_CMS
+# endif
+# ifndef OPENSSL_NO_COMP
+#  define OPENSSL_NO_COMP
+# endif
+# ifndef OPENSSL_NO_CRMF
+#  define OPENSSL_NO_CRMF
+# endif
 # ifndef OPENSSL_NO_CRYPTO_MDEBUG
 #  define OPENSSL_NO_CRYPTO_MDEBUG
+# endif
+# ifndef OPENSSL_NO_CT
+#  define OPENSSL_NO_CT
 # endif
 # ifndef OPENSSL_NO_CT_VALIDATION
 #  define OPENSSL_NO_CT_VALIDATION
@@ -76,14 +103,32 @@ extern "C" {
 # ifndef OPENSSL_NO_DEMOS
 #  define OPENSSL_NO_DEMOS
 # endif
+# ifndef OPENSSL_NO_DGRAM
+#  define OPENSSL_NO_DGRAM
+# endif
 # ifndef OPENSSL_NO_DOCS
 #  define OPENSSL_NO_DOCS
 # endif
 # ifndef OPENSSL_NO_DSO
 #  define OPENSSL_NO_DSO
 # endif
+# ifndef OPENSSL_NO_DTLS
+#  define OPENSSL_NO_DTLS
+# endif
+# ifndef OPENSSL_NO_DTLS1
+#  define OPENSSL_NO_DTLS1
+# endif
+# ifndef OPENSSL_NO_DTLS1_2
+#  define OPENSSL_NO_DTLS1_2
+# endif
+# ifndef OPENSSL_NO_DTLS1_3
+#  define OPENSSL_NO_DTLS1_3
+# endif
 # ifndef OPENSSL_NO_DYNAMIC_ENGINE
 #  define OPENSSL_NO_DYNAMIC_ENGINE
+# endif
+# ifndef OPENSSL_NO_EC2M
+#  define OPENSSL_NO_EC2M
 # endif
 # ifndef OPENSSL_NO_EC_EXPLICIT_CURVES
 #  define OPENSSL_NO_EC_EXPLICIT_CURVES
@@ -121,8 +166,23 @@ extern "C" {
 # ifndef OPENSSL_NO_HQINTEROP
 #  define OPENSSL_NO_HQINTEROP
 # endif
+# ifndef OPENSSL_NO_HTTP
+#  define OPENSSL_NO_HTTP
+# endif
+# ifndef OPENSSL_NO_IDEA
+#  define OPENSSL_NO_IDEA
+# endif
+# ifndef OPENSSL_NO_IKEV2KDF
+#  define OPENSSL_NO_IKEV2KDF
+# endif
 # ifndef OPENSSL_NO_JITTER
 #  define OPENSSL_NO_JITTER
+# endif
+# ifndef OPENSSL_NO_KBKDF
+#  define OPENSSL_NO_KBKDF
+# endif
+# ifndef OPENSSL_NO_KRB5KDF
+#  define OPENSSL_NO_KRB5KDF
 # endif
 # ifndef OPENSSL_NO_KTLS
 #  define OPENSSL_NO_KTLS
@@ -133,17 +193,86 @@ extern "C" {
 # ifndef OPENSSL_NO_MD2
 #  define OPENSSL_NO_MD2
 # endif
+# ifndef OPENSSL_NO_MD4
+#  define OPENSSL_NO_MD4
+# endif
+# ifndef OPENSSL_NO_MDC2
+#  define OPENSSL_NO_MDC2
+# endif
 # ifndef OPENSSL_NO_MSAN
 #  define OPENSSL_NO_MSAN
+# endif
+# ifndef OPENSSL_NO_MULTIBLOCK
+#  define OPENSSL_NO_MULTIBLOCK
+# endif
+# ifndef OPENSSL_NO_NEXTPROTONEG
+#  define OPENSSL_NO_NEXTPROTONEG
+# endif
+# ifndef OPENSSL_NO_OCB
+#  define OPENSSL_NO_OCB
+# endif
+# ifndef OPENSSL_NO_OCSP
+#  define OPENSSL_NO_OCSP
 # endif
 # ifndef OPENSSL_NO_PIE
 #  define OPENSSL_NO_PIE
 # endif
+# ifndef OPENSSL_NO_PSK
+#  define OPENSSL_NO_PSK
+# endif
+# ifndef OPENSSL_NO_PVKKDF
+#  define OPENSSL_NO_PVKKDF
+# endif
+# ifndef OPENSSL_NO_QLOG
+#  define OPENSSL_NO_QLOG
+# endif
+# ifndef OPENSSL_NO_QUIC
+#  define OPENSSL_NO_QUIC
+# endif
+# ifndef OPENSSL_NO_RC2
+#  define OPENSSL_NO_RC2
+# endif
 # ifndef OPENSSL_NO_RC5
 #  define OPENSSL_NO_RC5
 # endif
+# ifndef OPENSSL_NO_RFC3779
+#  define OPENSSL_NO_RFC3779
+# endif
 # ifndef OPENSSL_NO_SCTP
 #  define OPENSSL_NO_SCTP
+# endif
+# ifndef OPENSSL_NO_SEED
+#  define OPENSSL_NO_SEED
+# endif
+# ifndef OPENSSL_NO_SIV
+#  define OPENSSL_NO_SIV
+# endif
+# ifndef OPENSSL_NO_SM2
+#  define OPENSSL_NO_SM2
+# endif
+# ifndef OPENSSL_NO_SM3
+#  define OPENSSL_NO_SM3
+# endif
+# ifndef OPENSSL_NO_SM4
+#  define OPENSSL_NO_SM4
+# endif
+# ifndef OPENSSL_NO_SNMPKDF
+#  define OPENSSL_NO_SNMPKDF
+# endif
+# ifndef OPENSSL_NO_SOCK
+#  define OPENSSL_NO_SOCK
+# endif
+# ifndef OPENSSL_NO_SRP
+#  define OPENSSL_NO_SRP
+# endif
+# ifndef OPENSSL_NO_SRTP
+#  define OPENSSL_NO_SRTP
+# endif
+# ifndef OPENSSL_NO_SRTPKDF
+#  define OPENSSL_NO_SRTPKDF
+# endif
+# ifndef OPENSSL_NO_SSL_TRACE
+#  define OPENSSL_NO_SSL_TRACE
 # endif
 # ifndef OPENSSL_NO_SSLKEYLOG
 #  define OPENSSL_NO_SSLKEYLOG
@@ -160,14 +289,35 @@ extern "C" {
 # ifndef OPENSSL_NO_TFO
 #  define OPENSSL_NO_TFO
 # endif
+# ifndef OPENSSL_NO_TLS
+#  define OPENSSL_NO_TLS
+# endif
 # ifndef OPENSSL_NO_TLS_DEPRECATED_EC
 #  define OPENSSL_NO_TLS_DEPRECATED_EC
+# endif
+# ifndef OPENSSL_NO_TLS1
+#  define OPENSSL_NO_TLS1
+# endif
+# ifndef OPENSSL_NO_TLS1_1
+#  define OPENSSL_NO_TLS1_1
+# endif
+# ifndef OPENSSL_NO_TLS1_2
+#  define OPENSSL_NO_TLS1_2
+# endif
+# ifndef OPENSSL_NO_TLS1_3
+#  define OPENSSL_NO_TLS1_3
 # endif
 # ifndef OPENSSL_NO_TRACE
 #  define OPENSSL_NO_TRACE
 # endif
+# ifndef OPENSSL_NO_TS
+#  define OPENSSL_NO_TS
+# endif
 # ifndef OPENSSL_NO_UBSAN
 #  define OPENSSL_NO_UBSAN
+# endif
+# ifndef OPENSSL_NO_UI_CONSOLE
+#  define OPENSSL_NO_UI_CONSOLE
 # endif
 # ifndef OPENSSL_NO_UNIT_TEST
 #  define OPENSSL_NO_UNIT_TEST
@@ -175,14 +325,26 @@ extern "C" {
 # ifndef OPENSSL_NO_UNIT_TESTS
 #  define OPENSSL_NO_UNIT_TESTS
 # endif
+# ifndef OPENSSL_NO_UNSTABLE_QLOG
+#  define OPENSSL_NO_UNSTABLE_QLOG
+# endif
 # ifndef OPENSSL_NO_UPLINK
 #  define OPENSSL_NO_UPLINK
 # endif
 # ifndef OPENSSL_NO_WEAK_SSL_CIPHERS
 #  define OPENSSL_NO_WEAK_SSL_CIPHERS
 # endif
+# ifndef OPENSSL_NO_WHIRLPOOL
+#  define OPENSSL_NO_WHIRLPOOL
+# endif
 # ifndef OPENSSL_NO_WINSTORE
 #  define OPENSSL_NO_WINSTORE
+# endif
+# ifndef OPENSSL_NO_X942KDF
+#  define OPENSSL_NO_X942KDF
+# endif
+# ifndef OPENSSL_NO_X963KDF
+#  define OPENSSL_NO_X963KDF
 # endif
 # ifndef OPENSSL_NO_ZLIB
 #  define OPENSSL_NO_ZLIB
