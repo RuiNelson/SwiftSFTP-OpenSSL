@@ -49,8 +49,11 @@ extern "C" {
 # ifndef OPENSSL_NO_ASAN
 #  define OPENSSL_NO_ASAN
 # endif
-# ifndef OPENSSL_NO_ASM
-#  define OPENSSL_NO_ASM
+/* Portable C, except where the assembly of swiftsftp_asm.h is built. */
+# if !(defined(__aarch64__) && defined(__LP64__) && !defined(__AARCH64EB__) && (defined(__APPLE__) || defined(__linux__))) && !(defined(__x86_64__) && !defined(__ILP32__) && (defined(__APPLE__) || defined(__linux__)))
+#  ifndef OPENSSL_NO_ASM
+#   define OPENSSL_NO_ASM
+#  endif
 # endif
 # ifndef OPENSSL_NO_ASYNC
 #  define OPENSSL_NO_ASYNC

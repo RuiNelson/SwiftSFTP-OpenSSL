@@ -11,7 +11,7 @@ there are no precompiled binaries or consumer-side generation tools.
 | --- | --- |
 | `Vendor/openssl` | Upstream OpenSSL, pinned to an exact stable release tag |
 | `Scripts/generate-openssl-sources.py` | Reproducible source preparation and adaptations |
-| `Sources/OpenSSLCrypto` | Prepared portable C source snapshot, headers and upstream license |
+| `Sources/OpenSSLCrypto` | Prepared C source snapshot (portable C, plus 64-bit Arm and x86-64 assembly for Apple and Linux/Android), headers and upstream license |
 | `Sources/OpenSSLCrypto/UPSTREAM.json` | Upstream revision, release tag, configuration and file hashes |
 | `Package.swift` | Standalone SwiftPM package for building and testing `OpenSSLCrypto` |
 | `Scripts/check-openssl-release.py` | Stable release detection and GitHub Issue deduplication |
@@ -29,8 +29,13 @@ with `git submodule update --init --checkout Vendor/openssl` before preparation.
 The generator uses OpenSSL's Configure dependency graph and source generators in a
 temporary directory. It builds libcrypto with default and legacy providers in portable
 C (`no-asm`), supports LP64 and ILP32 destinations, disables dynamic provider/configuration
-loading and uses system entropy on Apple platforms. Portable C can perform differently
-from assembly-based OpenSSL builds; benchmark your workload when comparing configurations.
+loading and uses system entropy on Apple platforms.
+
+On 64-bit Arm and x86-64 Apple platforms and Linux/Android, OpenSSL's own assembly is built
+instead (AES, GCM, SHA, ChaCha, Poly1305, P-256, X25519 and Montgomery multiplication); every other
+destination, Windows included, keeps the portable C. The generator runs Configure for both object formats and
+commits both outputs, and `swiftsftp_asm.h` chooses at compile time. Hardware features are
+detected at run time. See SwiftSFTP's `Documentation/OpenSSLSourceBuild.md` for how it works.
 
 Public headers use the `SwiftSFTP_OpenSSL/` namespace. Public C functions keep their source
 names and receive private `SwiftSFTP_OpenSSL_` linker names; internal symbols are hidden.

@@ -9,7 +9,7 @@ This repository maintains the OpenSSL sources prepared for SwiftSFTP's native Sw
 - Commit the upstream pin, prepared snapshot and `Package.swift` fingerprint together.
 - Preserve the qualified `SwiftSFTP_OpenSSL/` headers, private public-symbol linker names,
   hidden internal symbols and all upstream license notices.
-- Consumer builds compile committed portable C directly. Do not add binary targets or
+- Consumer builds compile committed C and assembly directly. Do not add binary targets or
   build-time downloads, plugins, Perl or Make requirements.
 - Keep the upstream submodule's `update = none` setting. Maintainers and CI initialize
   it explicitly with `git submodule update --init --checkout Vendor/openssl`;
