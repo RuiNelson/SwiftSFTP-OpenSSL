@@ -192,6 +192,28 @@ def adapt_assembly(text, apple, public_symbols):
     return re.sub(r"^(\s*\.globl\s+)(\S+)[^\n]*", hide_symbol, text, flags=re.MULTILINE)
 
 
+# Many x86-64 perlasm scripts ask `$CC` what its assembler supports, and write different code (instructions or `.byte`
+# encodings, with or without AVX-512 and IFMA) for the answer. The snapshot must not depend on the compiler of the
+# machine that generates it, so the assembly is generated with a `CC` that always answers the same: an assembler that
+# understands every instruction the scripts use, which clang does in every toolchain SwiftPM can build with.
+FIXED_CC = """#!/bin/sh
+for argument in "$@"; do
+    case "$argument" in
+        -Wa,-v) echo "GNU assembler version 2.42"; exit 0 ;;
+        -dM) echo "#define __clang_major__ 20"; exit 0 ;;
+        -v | --version) echo "clang version 20.0.0"; exit 0 ;;
+    esac
+done
+"""
+
+
+def fixed_compiler(root):
+    path = root / "fixed-cc"
+    path.write_text(FIXED_CC)
+    path.chmod(0o755)
+    return str(path)
+
+
 def prepare_assembly(root, environment, portable_sources, public_symbols):
     """Generate the assembly of every architecture for both object formats.
 
@@ -200,6 +222,8 @@ def prepare_assembly(root, environment, portable_sources, public_symbols):
     """
     files = {}
     architectures = {}
+    root.mkdir(parents=True, exist_ok=True)
+    compiler = fixed_compiler(root)
     for name, architecture in ARCHITECTURES.items():
         configurations = {}
         for target, apple in architecture["targets"]:
@@ -229,7 +253,7 @@ def prepare_assembly(root, environment, portable_sources, public_symbols):
         variants = {}
         for apple, (directory, _) in configurations.items():
             wanted = sorted(assembly)
-            run(["make", "-j8", *[str(rel) for rel in wanted]], directory, environment)
+            run(["make", "-j8", f"CC={compiler}", *[str(rel) for rel in wanted]], directory, environment)
             for rel in wanted:
                 variants.setdefault(rel, {})[apple] = adapt_assembly(
                     (directory / rel).read_text(), apple, public_symbols)
