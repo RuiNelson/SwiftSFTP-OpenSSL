@@ -36,7 +36,7 @@
 # define X25519_ASM
 #endif
 /*
- * Copyright 1999-2025 The OpenSSL Project Authors. All Rights Reserved.
+ * Copyright 1999-2026 The OpenSSL Project Authors. All Rights Reserved.
  *
  * Licensed under the Apache License 2.0 (the "License").  You may not use
  * this file except in compliance with the License.  You can obtain a copy
@@ -350,7 +350,7 @@ static void *kdf_pbkdf1_derive_skey(void *vctx, const char *key_type ossl_unused
         return NULL;
 
     if (kdf_pbkdf1_derive(vctx, key, keylen, params) == 0) {
-        OPENSSL_free(key);
+        OPENSSL_clear_free(key, keylen);
         return NULL;
     }
 
@@ -358,7 +358,7 @@ static void *kdf_pbkdf1_derive_skey(void *vctx, const char *key_type ossl_unused
         (void *)key, keylen);
 
     ret = import(provctx, OSSL_SKEYMGMT_SELECT_SECRET_KEY, import_params);
-    OPENSSL_free(key);
+    OPENSSL_clear_free(key, keylen);
 
     return ret;
 }
